@@ -1,0 +1,20 @@
+# @package log
+defaults:
+  - _self_
+
+log_dir: "logs"
+wandb_mode: "disabled"
+project: "WarmPrior"
+group: "default"
+exp_name: "default"
+eval_freq: 20000
+log_freq: 100
+save_freq: 20000
+eval_episodes: 200
+save_video: False
+
+# Hybrid eval schedule:
+#   - For the first eval_epoch_threshold epochs: evaluate every eval_epoch_freq epochs
+#   - After eval_epoch_threshold epochs: evaluate every eval_freq steps (absolute step multiples)
+eval_epoch_threshold: 300  # Switch from epoch-based to step-based eval after this many epochs
+eval_epoch_freq: 30  # Evaluate every N epochs during epoch-based phase

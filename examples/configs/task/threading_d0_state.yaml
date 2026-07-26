@@ -1,0 +1,17 @@
+# @package task
+defaults:
+  - mimicgen_base
+  - _self_
+
+env_name: "Threading_D0"
+obs_type: "state"
+env_type: "core"
+
+dataset_filename: "source/threading.hdf5"
+
+max_episode_steps: 400
+obs_keys: ["object", "robot0_eef_pos", "robot0_eef_quat", "robot0_gripper_qpos"]
+
+horizon: 16
+act_dim: 10
+obs_dim: 20

@@ -1,0 +1,10 @@
+# @package _global_.warm_prior
+
+# Default warm prior configuration (disabled)
+enabled: false
+method: "none"  # "gp", "action_chunk", or "none"
+train_noise_std: 1.0  # Noise std added to warm prior during training
+# Covariance-based noise parameters: noise_cov = a * cov + b * I
+noise_cov_weight: 0.5  # Weight for data covariance matrix (a)
+noise_identity_weight: 0.5  # Weight for identity matrix (b)
+deterministic_eval: false  # If true, use warm prior directly without noise during eval

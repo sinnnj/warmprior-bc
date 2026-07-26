@@ -1,0 +1,34 @@
+# @package task
+# Shared base configuration for all MimicGen tasks
+defaults:
+  - _self_
+
+# MimicGen dataset from HuggingFace
+dataset_repo: "amandlek/mimicgen_datasets"
+dataset_path: null  # Local path override (set to use local file instead of HuggingFace)
+abs_action: true
+
+# Common required keys
+obs_steps: 2
+act_steps: 8
+num_envs: 20
+save_video: false
+val_dataset_percentage: 0.0
+obs_dim: 128  # Placeholder, will be overridden for image observations
+
+# Action history settings
+use_action_history: false
+action_history_steps: 8
+
+# DataLoader settings
+num_workers: null  # null = auto (4 for state, 8 for image)
+
+# Common image encoder settings (for image-based tasks)
+rgb_model: resnet18
+resize_shape: null
+crop_shape:
+  - 76
+  - 76
+random_crop: true
+use_group_norm: true
+use_seq: true

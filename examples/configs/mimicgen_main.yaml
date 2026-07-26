@@ -1,0 +1,20 @@
+defaults:
+  - log: default
+  - optimization: default
+  - network: mlp
+  - task: stack_d0_state
+  - warm_prior: default
+  - launcher: basic
+  - _self_
+
+mode: "train"
+
+optimization:
+  batch_size: 128
+  gradient_steps: 50000
+
+log:
+  eval_freq: 5000
+  eval_epoch_threshold: 300
+  eval_epoch_freq: 30
+  exp_name: "mg_${task.env_name}_${task.obs_type}_${optimization.loss_type}_${network.network_type}_${network.emb_dim}_std${warm_prior.train_noise_std}_seed${optimization.seed}"
